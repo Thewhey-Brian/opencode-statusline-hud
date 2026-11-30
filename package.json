@@ -1,0 +1,53 @@
+{
+  "name": "opencode-statusline-hud",
+  "version": "0.1.0",
+  "description": "A btop-inspired, multi-row statusline HUD for the OpenCode V2 terminal UI: model, folder, git, context, prompt cache, cost, time, tokens and system vitals. The OpenCode sibling of claude-statusline-hud.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Xinyu Guo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thewhey-Brian/opencode-statusline-hud.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Thewhey-Brian/opencode-statusline-hud/issues"
+  },
+  "homepage": "https://github.com/Thewhey-Brian/opencode-statusline-hud#readme",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "statusline",
+    "hud",
+    "context",
+    "prompt-cache",
+    "cost"
+  ],
+  "files": [
+    "index.ts",
+    "tui.tsx",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./tui": "./tui.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.4.0",
+    "@opentui/core": ">=0.9.0",
+    "@opentui/solid": ">=0.9.0",
+    "solid-js": ">=1.9.0"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.4.3",
+    "@opentui/core": "^0.9.10",
+    "@opentui/solid": "^0.9.10",
+    "@types/node": "^24.0.0",
+    "solid-js": "^1.9.20",
+    "typescript": "^5.9.3"
+  }
+}
