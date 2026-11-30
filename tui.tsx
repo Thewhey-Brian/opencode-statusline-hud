@@ -7,7 +7,7 @@
 //   vitals    4 rows: + CPU, memory, disk, battery, load
 // Initial preset: OPENCODE_HUD_PRESET env > plugin option "preset" > saved choice > "full".
 // Plugin option "slot": "replace" (default, takes over the built-in prompt footer),
-// "after" or "before" (keeps the built-in footer and adds the HUD below / above it).
+// "after" or "before" (keeps the built-in footer and puts the HUD to its right / left).
 // Context and cache logic follows opencode-plugin-statusline (MIT, Zorato).
 import { Plugin } from "@opencode/plugin/tui";
 import { createMemo, createSignal, For, onCleanup } from "solid-js";

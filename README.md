@@ -68,8 +68,11 @@ This adds the plugin to your global `opencode.jsonc`. Start `opencode` and the H
 
 ### Update
 
+OpenCode caches a plugin installed from git and does not pull new commits by itself (`opencode plugin update` only covers npm packages). To get the latest version, delete the cached copy and restart OpenCode, which installs it again:
+
 ```bash
-opencode plugin update
+rm -r ~/.cache/opencode/npm/git-opencode-statusline-hud-*
+opencode service restart
 ```
 
 ### Uninstall
@@ -114,12 +117,15 @@ The starting preset is chosen in this order:
 3. The last choice made with `/hud`
 4. `full`
 
+The `preset` option is set in `cli.json`; see Options.
+
 ### Options
 
-To set options, write the plugin entry in `opencode.jsonc` as an object:
+The HUD is a terminal-UI plugin, so its options go in OpenCode's TUI config, `~/.config/opencode/cli.json` (create it if missing), not in `opencode.jsonc`:
 
-```jsonc
+```json
 {
+  "$schema": "https://opencode.ai/v2/cli.json",
   "plugins": [
     {
       "package": "git+https://github.com/Thewhey-Brian/opencode-statusline-hud.git",
@@ -132,7 +138,7 @@ To set options, write the plugin entry in `opencode.jsonc` as an object:
 | Option | Values | Default | Effect |
 |---|---|---|---|
 | `preset` | `minimal`, `essential`, `full`, `vitals` | saved choice | starting preset |
-| `slot` | `replace`, `after`, `before` | `replace` | `replace` takes over the built-in prompt footer. `after` / `before` keeps the built-in footer and adds the HUD below or above it. |
+| `slot` | `replace`, `after`, `before` | `replace` | `replace` takes over the built-in prompt footer. `after` / `before` keeps the built-in footer (token count, cost, `ctrl+p commands` hint) and puts the HUD to its right or left. |
 
 ## What each metric means
 
